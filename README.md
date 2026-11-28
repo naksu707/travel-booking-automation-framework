@@ -16,7 +16,7 @@
 ![Allure](https://img.shields.io/badge/Allure-Report-D4B8F5?style=flat-square&labelColor=B8A4E3)
 
 </div>
-**[📊 See the latest test report](https://naksu707.github.io/travel-booking-automation-framework/)**
+** [📊 See the latest test report](https://naksu707.github.io/travel-booking-automation-framework/) **
 
 </div>
 
