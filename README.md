@@ -4,15 +4,18 @@
 
 **UI and API test automation for a hotel booking platform, with Playwright for Python and Postman collections run by Newman**
 
-[![Tests](https://github.com/naksu707/travel-booking-automation-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/naksu707/travel-booking-automation-framework/actions/workflows/tests.yml)
-[![Test report](https://img.shields.io/badge/Live_report-GitHub_Pages-7C3AED?style=flat-square)](https://naksu707.github.io/travel-booking-automation-framework/)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-Python-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
-![Newman](https://img.shields.io/badge/Newman-CLI-FF6C37?style=flat-square)
-![Allure](https://img.shields.io/badge/Allure-Report-FF4F00?style=flat-square)
+<div align="center">
 
+[![Tests](https://img.shields.io/github/actions/workflow/status/naksu707/travel-booking-automation-framework/tests.yml?style=flat-square&label=Tests&labelColor=B8A4E3&logo=githubactions&logoColor=5B4688)](https://github.com/naksu707/travel-booking-automation-framework/actions/workflows/tests.yml)
+[![Test report](https://img.shields.io/badge/Live_report-GitHub_Pages-F9B7D6?style=flat-square&labelColor=B8A4E3)](https://naksu707.github.io/travel-booking-automation-framework/)
+![Python](https://img.shields.io/badge/Python-3.12-ADBEF7?style=flat-square&labelColor=B8A4E3&logo=python&logoColor=5B4688)
+![Playwright](https://img.shields.io/badge/Playwright-Python-A8DDF0?style=flat-square&labelColor=B8A4E3&logo=playwright&logoColor=5B4688)
+![pytest](https://img.shields.io/badge/pytest-FBE3A9?style=flat-square&logo=pytest&logoColor=5B4688)
+![Postman](https://img.shields.io/badge/Postman-F9C6B6?style=flat-square&logo=postman&logoColor=5B4688)
+![Newman](https://img.shields.io/badge/Newman-CLI-F9B7D6?style=flat-square&labelColor=B8A4E3)
+![Allure](https://img.shields.io/badge/Allure-Report-D4B8F5?style=flat-square&labelColor=B8A4E3)
+
+</div>
 **[📊 See the latest test report](https://naksu707.github.io/travel-booking-automation-framework/)**
 
 </div>
