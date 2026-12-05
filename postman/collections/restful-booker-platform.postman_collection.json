@@ -574,8 +574,12 @@
               "    }) }",
               "}, (error, response) => {",
               "    if (error || response.code !== 200) { return; }",
-              "    const cookie = response.cookies.get(\"token\");",
-              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "    // Read the token from the Set-Cookie header, which works the same in Postman and Newman",
+              "    const setCookie = response.headers.all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\")",
+              "        .map(h => h.value).join(\"; \");",
+              "    const match = setCookie.match(/token=([^;]+)/);",
+              "    if (match) { pm.environment.set(\"token\", match[1]); }",
               "});"
             ]
           }
@@ -1102,8 +1106,12 @@
               "    }) }",
               "}, (error, response) => {",
               "    if (error || response.code !== 200) { return; }",
-              "    const cookie = response.cookies.get(\"token\");",
-              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "    // Read the token from the Set-Cookie header, which works the same in Postman and Newman",
+              "    const setCookie = response.headers.all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\")",
+              "        .map(h => h.value).join(\"; \");",
+              "    const match = setCookie.match(/token=([^;]+)/);",
+              "    if (match) { pm.environment.set(\"token\", match[1]); }",
               "});"
             ]
           }
@@ -1546,8 +1554,12 @@
               "    }) }",
               "}, (error, response) => {",
               "    if (error || response.code !== 200) { return; }",
-              "    const cookie = response.cookies.get(\"token\");",
-              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "    // Read the token from the Set-Cookie header, which works the same in Postman and Newman",
+              "    const setCookie = response.headers.all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\")",
+              "        .map(h => h.value).join(\"; \");",
+              "    const match = setCookie.match(/token=([^;]+)/);",
+              "    if (match) { pm.environment.set(\"token\", match[1]); }",
               "});"
             ]
           }
@@ -1843,8 +1855,12 @@
               "    }) }",
               "}, (error, response) => {",
               "    if (error || response.code !== 200) { return; }",
-              "    const cookie = response.cookies.get(\"token\");",
-              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "    // Read the token from the Set-Cookie header, which works the same in Postman and Newman",
+              "    const setCookie = response.headers.all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\")",
+              "        .map(h => h.value).join(\"; \");",
+              "    const match = setCookie.match(/token=([^;]+)/);",
+              "    if (match) { pm.environment.set(\"token\", match[1]); }",
               "});"
             ]
           }

@@ -56,15 +56,20 @@ jobs:
       - name: Install Newman
         run: npm install -g newman newman-reporter-htmlextra
 
+      # The public demo is shared with everyone, so a run can fail when someone else
+      # logs in as admin at the same moment. If that happens, wait and run once more.
       - name: Run the collection once per room type
-        run: >
-          newman run postman/collections/restful-booker-platform.postman_collection.json
-          -e postman/environments/public-demo.postman_environment.json
-          -d postman/data/room-types.csv
-          --folder Auth --folder Rooms --folder Booking --folder Messages --folder Branding
-          -r cli,htmlextra
-          --reporter-htmlextra-export newman/report.html
-          --reporter-htmlextra-title "Restful Booker Platform · Postman collection"
+        run: |
+          run_collection() {
+            newman run postman/collections/restful-booker-platform.postman_collection.json \
+              -e postman/environments/public-demo.postman_environment.json \
+              -d postman/data/room-types.csv \
+              --folder Auth --folder Rooms --folder Booking --folder Messages --folder Branding \
+              -r cli,htmlextra \
+              --reporter-htmlextra-export newman/report.html \
+              --reporter-htmlextra-title "Restful Booker Platform · Postman collection"
+          }
+          run_collection || { echo "::warning::First run failed on the shared demo, retrying in 30 s"; sleep 30; run_collection; }
 
       - name: Upload Newman report
         if: always()
