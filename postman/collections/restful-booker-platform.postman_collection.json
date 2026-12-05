@@ -555,6 +555,31 @@
             }
           }
         }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// The public demo is shared, and an admin token can stop working mid-run",
+              "// (another user logs in or the demo resets). Log in again before each admin request.",
+              "pm.sendRequest({",
+              "    url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+              "    method: \"POST\",",
+              "    header: { \"Content-Type\": \"application/json\" },",
+              "    body: { mode: \"raw\", raw: JSON.stringify({",
+              "        username: pm.environment.get(\"adminUsername\"),",
+              "        password: pm.environment.get(\"adminPassword\")",
+              "    }) }",
+              "}, (error, response) => {",
+              "    if (error || response.code !== 200) { return; }",
+              "    const cookie = response.cookies.get(\"token\");",
+              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "});"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1058,6 +1083,31 @@
             }
           }
         }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// The public demo is shared, and an admin token can stop working mid-run",
+              "// (another user logs in or the demo resets). Log in again before each admin request.",
+              "pm.sendRequest({",
+              "    url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+              "    method: \"POST\",",
+              "    header: { \"Content-Type\": \"application/json\" },",
+              "    body: { mode: \"raw\", raw: JSON.stringify({",
+              "        username: pm.environment.get(\"adminUsername\"),",
+              "        password: pm.environment.get(\"adminPassword\")",
+              "    }) }",
+              "}, (error, response) => {",
+              "    if (error || response.code !== 200) { return; }",
+              "    const cookie = response.cookies.get(\"token\");",
+              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "});"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1477,6 +1527,31 @@
             }
           }
         }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// The public demo is shared, and an admin token can stop working mid-run",
+              "// (another user logs in or the demo resets). Log in again before each admin request.",
+              "pm.sendRequest({",
+              "    url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+              "    method: \"POST\",",
+              "    header: { \"Content-Type\": \"application/json\" },",
+              "    body: { mode: \"raw\", raw: JSON.stringify({",
+              "        username: pm.environment.get(\"adminUsername\"),",
+              "        password: pm.environment.get(\"adminPassword\")",
+              "    }) }",
+              "}, (error, response) => {",
+              "    if (error || response.code !== 200) { return; }",
+              "    const cookie = response.cookies.get(\"token\");",
+              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "});"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1749,6 +1824,31 @@
             }
           }
         }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// The public demo is shared, and an admin token can stop working mid-run",
+              "// (another user logs in or the demo resets). Log in again before each admin request.",
+              "pm.sendRequest({",
+              "    url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+              "    method: \"POST\",",
+              "    header: { \"Content-Type\": \"application/json\" },",
+              "    body: { mode: \"raw\", raw: JSON.stringify({",
+              "        username: pm.environment.get(\"adminUsername\"),",
+              "        password: pm.environment.get(\"adminPassword\")",
+              "    }) }",
+              "}, (error, response) => {",
+              "    if (error || response.code !== 200) { return; }",
+              "    const cookie = response.cookies.get(\"token\");",
+              "    if (cookie) { pm.environment.set(\"token\", cookie); }",
+              "});"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1873,7 +1973,7 @@
           }
         },
         {
-          "name": "BUG-002 \u00b7 A booking in the past is rejected",
+          "name": "BUG-002 · A booking in the past is rejected",
           "protocolProfileBehavior": {
             "disableCookies": true
           },
@@ -1977,7 +2077,7 @@
           }
         },
         {
-          "name": "BUG-001 \u00b7 Reading a deleted room answers 404",
+          "name": "BUG-001 · Reading a deleted room answers 404",
           "event": [
             {
               "listen": "test",
@@ -2054,7 +2154,7 @@
           }
         },
         {
-          "name": "BUG-004 \u00b7 A guest cannot list the messages",
+          "name": "BUG-004 · A guest cannot list the messages",
           "event": [
             {
               "listen": "test",
@@ -2087,7 +2187,7 @@
           }
         },
         {
-          "name": "BUG-004 \u00b7 A guest cannot read a message",
+          "name": "BUG-004 · A guest cannot read a message",
           "event": [
             {
               "listen": "test",
@@ -2154,7 +2254,7 @@
           }
         },
         {
-          "name": "BUG-005 \u00b7 Reading a deleted message answers 404",
+          "name": "BUG-005 · Reading a deleted message answers 404",
           "event": [
             {
               "listen": "test",
@@ -2219,7 +2319,7 @@
           }
         },
         {
-          "name": "BUG-006 \u00b7 The current branding can be saved back unchanged",
+          "name": "BUG-006 · The current branding can be saved back unchanged",
           "event": [
             {
               "listen": "test",
@@ -2267,7 +2367,7 @@
           }
         },
         {
-          "name": "BUG-007 \u00b7 Empty directions are explained with the right field",
+          "name": "BUG-007 · Empty directions are explained with the right field",
           "event": [
             {
               "listen": "prerequest",
